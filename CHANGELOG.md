@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- InnPower: electricity usage and cost are also written per time-of-use period
+  (Off-Peak, Mid-Peak, On-Peak), so the Energy dashboard can show each period
+  as its own grid source. Computed from the hours already stored, so existing
+  history is covered without a rebuild.
+
 ### Fixed
 
 - Burlington Hydro: every other month's electricity cost included two months

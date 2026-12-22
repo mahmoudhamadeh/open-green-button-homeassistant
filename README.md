@@ -35,6 +35,10 @@ The integration writes hourly consumption data into the HA Energy dashboard's lo
 
 Gas and water meters on the same account are imported too, each as its own statistic — add them under **Gas consumption** and **Water consumption** in the Energy dashboard. Gas billed in therms or BTU is stored as kWh, since Home Assistant has no therm unit; volumes keep your utility's unit (ft³, m³, gal, L). This only works where the utility includes them in its Green Button feed, and not all do — for example, utilities served by London Hydro [provide electricity only](https://github.com/rocketraman/open-green-button#water-data), even if they bill you for water.
 
+### Time-of-use periods
+
+For InnPower, electricity is also split into **Off-Peak**, **Mid-Peak** and **On-Peak** usage and cost, following Ontario's seasons, weekends and holidays. To color the dashboard by period, add the three as separate grid sources **instead of** the "Electricity Forward" total — using both counts everything twice.
+
 ### If there's nothing to pick in the Energy dashboard yet
 
 Right after setup, **Settings → Dashboards → Energy** may say *no statistics available* when you try to add the account. That usually means your utility hasn't sent any data yet — plenty of them only start assembling your history once you authorize, which can take from a minute to a few hours. Until the first reading arrives there is nothing to put in the dashboard, so there is nothing to pick.

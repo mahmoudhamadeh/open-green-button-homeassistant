@@ -92,6 +92,9 @@ API_VERSION = "2026-05-22"
 
 # Config entry data keys.
 CONF_UTILITY_ID = "utility_id"
+# Utilities whose electricity is split into Ontario time-of-use series (see [tou_split]). Opt-in per
+# utility: the split is only right for customers actually billed on that schedule.
+TOU_SPLIT_UTILITIES = frozenset({"innpower"})
 CONF_UTILITY_NAME = "utility_name"
 CONF_SERVER_BASE_URL = "server_base_url"
 CONF_CLAIM_CODE = "claim_code"  # noqa: S105 — config key, not a secret

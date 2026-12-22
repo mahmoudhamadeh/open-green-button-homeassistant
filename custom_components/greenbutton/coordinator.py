@@ -26,7 +26,7 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
-from homeassistant.core import CoreState
+from homeassistant.core import CoreState, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.start import async_at_started
@@ -96,6 +96,7 @@ from .statistics import (
     statistic_usage_point_id,
 )
 from .storage import xml_cache_path
+from .tou_split import async_schedule_tou_split
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -228,6 +229,17 @@ class GreenButtonCoordinator(DataUpdateCoordinator[UsageResponse]):
         fine, its data just isn't ready" — a distinction HA has no built-in vocabulary for.
         """
         return CONF_PENDING_PUBLISHED_MIN in self.entry.data
+
+    @callback
+    def async_update_listeners(self) -> None:
+        """Follow every completed import with the time-of-use split.
+
+        This is the one point a poll, a rebuild and a deferred repair all pass through once their
+        statistics are queued. An override rather than a listener, because having a listener makes
+        HA arm its own poll timer beside ours (see [async_setup_entry]).
+        """
+        super().async_update_listeners()
+        async_schedule_tou_split(self.hass, self.entry)
 
     async def _async_update_data(self) -> UsageResponse:
         """Fetch, persist rotated credentials, then write statistics."""

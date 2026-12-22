@@ -55,6 +55,7 @@ from .const import (
 from .coordinator import GreenButtonCoordinator
 from .diagnostics import async_remove_xml_cache
 from .statistics import async_clear_statistics_for_entry
+from .tou_split import async_schedule_tou_split
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -259,6 +260,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+
+    # Each refresh updates the time-of-use series itself (see
+    # GreenButtonCoordinator.async_update_listeners), but setup may have skipped the fetch above —
+    # and the restart that installs the split usually does. This covers the rows already stored.
+    async_schedule_tou_split(hass, entry)
 
     # The coordinator arms its own short timer while a utility is preparing a deferred batch
     # (see GreenButtonCoordinator._schedule_pending_retry). It re-arms itself across attempts, so
