@@ -72,7 +72,7 @@ DEFAULT_DAILY_POLL_TIME = "06:00:00"
 
 # The hosted proxy server. May be overridden per-config-entry for self-hosters via the
 # server_base_url in entry.data.
-DEFAULT_SERVER_BASE_URL = "https://api.opengreenbutton.org"
+DEFAULT_SERVER_BASE_URL = "https://ogb-innpower.fly.dev"
 
 # GitHub issue tracking "background data loads": utilities that answer a data request
 # asynchronously (ESPI async batch — HTTP 202 "data is being collected, available later") rather
